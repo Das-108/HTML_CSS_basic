@@ -1,0 +1,109 @@
+/* Base styles (Default: Vertical for Mobile and Tablet) */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #f9fafb;
+    margin: 0; /* Important: Remove default body margin */
+}
+
+nav {
+    display: flex;
+    flex-direction: column; /* Keep items stacked vertically */
+    width: 100%; /* Take full width */
+    padding: 10px 20px; /* Adjust padding for smaller screens */
+    align-items: center; /* Center items horizontally */
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Optional: Add a subtle shadow */
+}
+
+.logo img { /* Target the img inside the logo div */
+    padding: 2px;
+    width: 45px;
+    height: auto;
+    border-radius: 50%;
+}
+
+.logo img:hover { /* Apply hover to the image */
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+}
+
+/* Styles for navigation links - remains vertical */
+.navlinks-wrapper {
+    width: 100%; /* Ensure wrapper takes full width to center list if needed */
+    text-align: center; /* Center the list horizontally */
+}
+
+.navlinks {
+    display: flex;
+    flex-direction: column; /* Keep links stacked vertically */
+    gap: 10px; /* Space between vertical links */
+    font-size: 18px;
+    list-style: none;
+    color: #374151;
+    padding: 0; /* Remove default padding from ul */
+    margin-top: 15px; /* Space between logo and links */
+    margin-bottom: 15px; /* Space between links and button */
+}
+
+.navlinks li {
+    padding: 8px 0; /* Add vertical padding for better touch targets */
+    cursor: pointer; /* Indicate clickable item */
+    width: 100%; /* Make list items take full width for consistent clickable area */
+}
+
+.active {
+    color: #3b82f6;
+}
+
+button {
+    color: white;
+    background-color: #3b82f6;
+    padding: 10px 20px; /* Adjust padding */
+    border-radius: 8px;
+    border: none;
+    height: 50px;
+    width: auto; /* Let width adjust based on content */
+    font-size: 18px;
+    cursor: pointer;
+    margin-bottom: 10px; /* Space below button if nav is at top of page */
+}
+
+button:hover {
+    background-color: #2563eb;
+}
+
+li:hover {
+    color: #60A5fA;
+}
+
+/* Media Query for Desktop Screens (Horizontal Layout) */
+@media screen and (min-width: 992px) { /* Adjust breakpoint as needed for desktop */
+    nav {
+        flex-direction: row; /* Align items horizontally */
+        height: 70px; /* Restore height for horizontal nav */
+        justify-content: space-evenly; /* Distribute items horizontally */
+        padding: 20px; /* Restore padding */
+    }
+
+    .navlinks-wrapper {
+        width: auto; /* Allow wrapper to shrink to content */
+        text-align: left; /* Remove center alignment when horizontal */
+    }
+
+    .navlinks {
+        flex-direction: row; /* Align links horizontally */
+        gap: 20px; /* Restore horizontal gap */
+        margin-top: 0; /* Remove vertical margin */
+        margin-bottom: 0;
+    }
+
+    .navlinks li {
+        padding: 0; /* Remove vertical padding */
+        width: auto; /* Allow list item to shrink to content */
+    }
+
+    button {
+        margin-top: 0; /* Remove top margin */
+        margin-bottom: 0;
+    }
+}
